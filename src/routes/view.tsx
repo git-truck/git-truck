@@ -220,8 +220,7 @@ export const action = async ({ request }: Route.ActionArgs) => {
 async function analyze(
   params: Ensure<ViewSearchParams, "path" | "branch" | "zoomPath" | "start" | "end">
 ): Promise<RepoData> {
-  const { path, branch, zoomPath, includeCoauthors, timeUnit } = params
-  let { objectPath } = params
+  const { path, branch, includeCoauthors, timeUnit } = params
 
   const instance = await AnalysisManager.getInstance({ repositoryPath: path, branch: branch })
 
@@ -393,8 +392,6 @@ async function analyze(
       : await MetadataDB.getInstance().getCompletedRepos()
   log.timeEnd("dbQueries")
 
-  objectPath ??= zoomPath || getRepoNameFromPath(path)
-
   const databaseInfo: DatabaseInfo = {
     topContributors,
     commitCounts,
@@ -481,7 +478,7 @@ export default function Repo({ loaderData: { parentDirectoryPath, versionInfo, d
 
       const abortUrl = href("/api/abort") + abortSerializer({ branch: params.branch, path: params.path })
       await fetcher.submit(null, { action: abortUrl, method: "post" })
-      navigate(browseParent)
+      void navigate(browseParent)
     })
   }, [isAborting, params.branch, params.path, fetcher, navigate, browseParent])
 
