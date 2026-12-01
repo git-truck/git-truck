@@ -62,4 +62,4 @@ const assertSetupTypes = () => {
   void mutex.withDisposable(() => undefined)
 }
 
-void assertSetupTypes
+assertSetupTypes
