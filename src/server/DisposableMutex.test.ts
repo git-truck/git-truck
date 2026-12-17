@@ -52,14 +52,17 @@ describe("DisposableMutex", () => {
   })
 })
 
-const assertSetupTypes = () => {
+it("should not allow non-function setup", async () => {
   const mutex = new DisposableMutex()
 
-  // @ts-expect-error setup must be lazy, not an already-started promise
-  void mutex.withDisposable(Promise.resolve())
+  const assertTypes = () => {
+    // @ts-expect-error setup must be lazy, not an already-started promise
+    void mutex.withDisposable(Promise.resolve())
 
-  // @ts-expect-error setup must return a promise
-  void mutex.withDisposable(() => undefined)
-}
+    // @ts-expect-error setup must return a promise
+    void mutex.withDisposable(() => undefined)
+  }
 
-assertSetupTypes
+  // oxlint-disable-next-line no-unused-expressions We don't call it, as it would fail on runtime
+  assertTypes
+})
